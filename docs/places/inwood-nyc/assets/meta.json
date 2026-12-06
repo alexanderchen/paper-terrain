@@ -1,0 +1,74 @@
+{
+  "lat": 40.867,
+  "lon": -73.926,
+  "halfKm": 2.5,
+  "zoom": 13,
+  "tx": 2413,
+  "ty": 3075,
+  "pinPx": 453.8368000000425,
+  "pinPy": 358.42331809394454,
+  "mPerPx": 14.45100202479316,
+  "bbox3857": [
+    -8232710.546979662,
+    4989438.072154884,
+    -8226098.805787422,
+    4996049.8133471245
+  ],
+  "sources": {
+    "elevation": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "historical": "https://historical1.arcgis.com/arcgis/rest/services/USGS_Historical_Topographic_Maps/ImageServer",
+    "modern": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+    "historicalEditions": [
+      {
+        "label": 1898,
+        "sheets": [
+          {
+            "rasterId": 113305,
+            "name": "Harlem",
+            "mapYear": 1898,
+            "imprintYear": 1898,
+            "geoTiff": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Harlem_139657_1898_62500_geo.tif"
+          }
+        ]
+      },
+      {
+        "label": 1979,
+        "sheets": [
+          {
+            "rasterId": 109460,
+            "name": "Central Park",
+            "mapYear": 1979,
+            "imprintYear": 1979,
+            "geoTiff": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Central%20Park_122899_1966_24000_geo.tif"
+          },
+          {
+            "rasterId": 111906,
+            "name": "Yonkers",
+            "mapYear": 1979,
+            "imprintYear": 1980,
+            "geoTiff": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Yonkers_140394_1966_24000_geo.tif"
+          }
+        ]
+      },
+      {
+        "label": 1995,
+        "sheets": [
+          {
+            "rasterId": 109458,
+            "name": "Central Park",
+            "mapYear": 1995,
+            "imprintYear": 1999,
+            "geoTiff": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Central%20Park_137165_1995_24000_geo.tif"
+          },
+          {
+            "rasterId": 111905,
+            "name": "Yonkers",
+            "mapYear": 1998,
+            "imprintYear": 2000,
+            "geoTiff": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Yonkers_137051_1998_24000_geo.tif"
+          }
+        ]
+      }
+    ]
+  }
+}

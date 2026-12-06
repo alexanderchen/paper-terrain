@@ -1,0 +1,682 @@
+{
+  "title": "Inwood, Manhattan",
+  "lat": 40.867,
+  "lon": -73.926,
+  "halfKm": 2.5,
+  "historicalMaps": [
+    {
+      "t": 0,
+      "file": "layers/historical/usgs_1898.webp",
+      "fadeDur": 0
+    },
+    {
+      "t": 24.01,
+      "file": "layers/historical/usgs_1979.webp",
+      "fadeDur": 1.39
+    },
+    {
+      "t": 49.22,
+      "file": "layers/historical/usgs_1995.webp",
+      "fadeDur": 1.39
+    },
+    {
+      "t": 67.86,
+      "file": "layers/historical/usgs_modern_topo.webp",
+      "fadeDur": 1.55
+    }
+  ],
+  "timelineYears": [
+    1898,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000,
+    2026
+  ],
+  "explorePlaces": [
+    {
+      "year": "1895:",
+      "caption": "The ship canal cuts off Marble Hill.",
+      "xKm": 1.204,
+      "zKm": -0.701,
+      "source": "https://www.nad.usace.army.mil/Portals/40/docs/NACCS/Annex_D_Appendices/NACCS_Appendix_D5_New_York.pdf#page=58",
+      "era": "1898"
+    },
+    {
+      "year": "1908:",
+      "caption": "University Heights Bridge opens at 207th Street.",
+      "xKm": 0.926,
+      "zKm": 0.47,
+      "source": "https://www.nyc.gov/html/dot/html/infrastructure/bridges-harlem.shtml",
+      "era": "1979"
+    },
+    {
+      "year": "1912:",
+      "caption": "Isham Park opens on the former estate.",
+      "xKm": 0.609,
+      "zKm": -0.315,
+      "source": "https://www.tclf.org/sites/default/files/microsites/landscape-patronage/isham-park.html",
+      "era": "1979"
+    },
+    {
+      "year": "1916:",
+      "caption": "Dyckman Farmhouse opens as a museum.",
+      "xKm": 0.247,
+      "zKm": -0.024,
+      "source": "https://dyckmanfarmhouse.org/about/",
+      "era": "1979",
+      "history": {
+        "title": "Dyckman Farmhouse Museum",
+        "paragraphs": [
+          "The farmhouse was built in the 1780s, when northern Manhattan was still farmland. Its survival on Broadway owes much to Mary Alice Dyckman Dean and Fannie Fredericka Dyckman Welch, who bought the property in 1915 to save it. They restored and furnished the house, and it opened to the public as a museum in 1916.",
+          "The 1934 survey photographs preserve the museum as it appeared within a generation of opening. The rooms tell part of the history, shaped by what the sisters chose to collect and display. The museum’s DyckmanDISCOVERED research follows other people who lived and worked on the land, including Francis Cudjoe, who was enslaved by the family before being freed in 1809."
+        ],
+        "photos": [
+          {
+            "file": "landmarks/dyckman-exterior.webp",
+            "date": "April 24, 1934",
+            "caption": "The farmhouse from the southeast, with its gambrel roof and long porch.",
+            "credit": "E. P. MacFarland / Historic American Buildings Survey",
+            "source": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_April_24,_1934,_VIEW_FROM_SOUTHEAST._-_Dyckman_House,_Broadway_and_204th_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,11-1.tif",
+            "license": "Public domain"
+          },
+          {
+            "file": "landmarks/dyckman-bedroom.webp",
+            "date": "April 24, 1934",
+            "caption": "The furnished southeast bedroom as the survey team recorded it.",
+            "credit": "E. P. MacFarland / Historic American Buildings Survey",
+            "source": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_E.P._MacFarland,_Photographer_April_24,_1934,_SOUTHEAST_BEDROOM_(LOOKING_SOUTHEAST)._-_Dyckman_House,_Broadway_and_204th_Street,_New_York,_New_HABS_NY,31-NEYO,11-3.tif",
+            "license": "Public domain"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Dyckman Farmhouse Museum history",
+            "url": "https://dyckmanfarmhouse.org/about/history/the-museum/"
+          },
+          {
+            "label": "DyckmanDISCOVERED",
+            "url": "https://dyckmanfarmhouse.org/dyckmandiscovered/"
+          }
+        ]
+      }
+    },
+    {
+      "year": "1923:",
+      "caption": "Columbia opens its stadium at Baker Field.",
+      "xKm": 0.804,
+      "zKm": -0.693,
+      "source": "https://online-exhibitions.library.columbia.edu/exhibits/show/roar-lion-roar/places/baker-field",
+      "era": "1979"
+    },
+    {
+      "year": "1926:",
+      "caption": "Inwood Hill Park opens to the public.",
+      "xKm": 0.084,
+      "zKm": -0.612,
+      "source": "https://www.columbia.edu/itc/cerc/danoff-burg/RestoringNYC/RestoringNYC_InwoodMarsh.html",
+      "era": "1979"
+    },
+    {
+      "year": "1935:",
+      "caption": "Fort Tryon Park opens above the Hudson.",
+      "xKm": -0.547,
+      "zKm": 0.687,
+      "source": "https://nycgovparks.org/parks/forttryonpark",
+      "era": "1979"
+    },
+    {
+      "year": "1936:",
+      "caption": "Henry Hudson Bridge spans Spuyten Duyvil.",
+      "xKm": 0.356,
+      "zKm": -1.209,
+      "source": "https://www.mta.info/document/16641#page=88",
+      "era": "1979"
+    },
+    {
+      "year": "1938:",
+      "caption": "The Cloisters opens in Fort Tryon Park.",
+      "xKm": -0.497,
+      "zKm": 0.245,
+      "source": "https://www.metmuseum.org/departments/medieval-art-and-the-cloisters",
+      "era": "1979"
+    },
+    {
+      "year": "2003:",
+      "caption": "Swindler Cove Park opens on Sherman Creek.",
+      "xKm": 0.376,
+      "zKm": 1.078,
+      "source": "https://nycgovparks.org/about/history/before-they-were-parks/manhattan",
+      "era": "2026"
+    },
+    {
+      "year": "2014:",
+      "caption": "Muscota Marsh opens at West 218th Street.",
+      "xKm": 0.642,
+      "zKm": -0.701,
+      "source": "https://designconstruct.cufo.columbia.edu/content/muscota-marsh",
+      "era": "2026"
+    }
+  ],
+  "historicalEvents": [
+    {
+      "year": "1895:",
+      "caption": "The ship canal cuts off Marble Hill.",
+      "xKm": 1.204,
+      "zKm": -0.701,
+      "source": "https://www.nad.usace.army.mil/Portals/40/docs/NACCS/Annex_D_Appendices/NACCS_Appendix_D5_New_York.pdf#page=58",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 8.08,
+      "tEnd": 11.9,
+      "panelYawDeg": 29
+    },
+    {
+      "year": "1916:",
+      "caption": "Dyckman Farmhouse opens as a museum.",
+      "xKm": 0.247,
+      "zKm": -0.024,
+      "source": "https://dyckmanfarmhouse.org/about/",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 18.5,
+      "tEnd": 22.32,
+      "panelYawDeg": 71
+    },
+    {
+      "year": "1926:",
+      "caption": "Inwood Hill Park opens to the public.",
+      "xKm": 0.084,
+      "zKm": -0.612,
+      "source": "https://www.columbia.edu/itc/cerc/danoff-burg/RestoringNYC/RestoringNYC_InwoodMarsh.html",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 27.52,
+      "tEnd": 31.34,
+      "panelYawDeg": 175
+    },
+    {
+      "year": "1936:",
+      "caption": "Henry Hudson Bridge spans Spuyten Duyvil.",
+      "xKm": 0.356,
+      "zKm": -1.209,
+      "source": "https://www.mta.info/document/16641#page=88",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 36.54,
+      "tEnd": 40.36,
+      "panelYawDeg": 281
+    },
+    {
+      "year": "1938:",
+      "caption": "The Cloisters opens in Fort Tryon Park.",
+      "xKm": -0.497,
+      "zKm": 0.245,
+      "source": "https://www.metmuseum.org/departments/medieval-art-and-the-cloisters",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 43.62,
+      "tEnd": 47.44,
+      "panelYawDeg": 343
+    },
+    {
+      "year": "2003:",
+      "caption": "Swindler Cove Park opens on Sherman Creek.",
+      "xKm": 0.376,
+      "zKm": 1.078,
+      "source": "https://nycgovparks.org/about/history/before-they-were-parks/manhattan",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 54.04,
+      "tEnd": 57.86,
+      "panelYawDeg": 395
+    },
+    {
+      "year": "2014:",
+      "caption": "Muscota Marsh opens at West 218th Street.",
+      "xKm": 0.642,
+      "zKm": -0.701,
+      "source": "https://designconstruct.cufo.columbia.edu/content/muscota-marsh",
+      "isAreaWide": false,
+      "highlightWords": [],
+      "accentKind": 0,
+      "tStart": 63.06,
+      "tEnd": 66.88,
+      "panelYawDeg": 285
+    }
+  ],
+  "captionStyle": "holo3d",
+  "fadeOutSec": 1.8,
+  "todayLabel": false,
+  "showPlaceSign": false,
+  "duration": 76.46,
+  "liveOverlayStart": 67.86,
+  "flightPath": [
+    {
+      "t": 0,
+      "elevDeg": 89.4,
+      "azimDeg": 0,
+      "dist": 34,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.2,
+      "fov": 33.5,
+      "hold": false
+    },
+    {
+      "t": 2.4,
+      "elevDeg": 85,
+      "azimDeg": 0,
+      "dist": 30.2,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.2,
+      "fov": 33.4,
+      "hold": false
+    },
+    {
+      "t": 4.27,
+      "elevDeg": 52,
+      "azimDeg": 0,
+      "dist": 15.6,
+      "lxKm": 0,
+      "ly": 0.06,
+      "lzKm": -0.15,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 5.93,
+      "elevDeg": 48,
+      "azimDeg": 14,
+      "dist": 13.8,
+      "lxKm": 0.4,
+      "ly": 0.07,
+      "lzKm": -0.45,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 8,
+      "elevDeg": 26,
+      "azimDeg": 22,
+      "dist": 4.9,
+      "lxKm": 1.204,
+      "ly": 0.24,
+      "lzKm": -0.701,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 11.55,
+      "elevDeg": 25.5,
+      "azimDeg": 36,
+      "dist": 4.8,
+      "lxKm": 1.204,
+      "ly": 0.24,
+      "lzKm": -0.701,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 13.15,
+      "elevDeg": 86,
+      "azimDeg": 53.6,
+      "dist": 17.6,
+      "lxKm": -0.455,
+      "ly": 0,
+      "lzKm": -0.35,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 15.28,
+      "elevDeg": 86,
+      "azimDeg": 67.9,
+      "dist": 17.6,
+      "lxKm": 0.385,
+      "ly": 0,
+      "lzKm": -0.245,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 16.88,
+      "elevDeg": 48,
+      "azimDeg": 74.6,
+      "dist": 10.2,
+      "lxKm": 0.316,
+      "ly": 0.12,
+      "lzKm": -0.135,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 18.42,
+      "elevDeg": 26,
+      "azimDeg": 78,
+      "dist": 4.9,
+      "lxKm": 0.247,
+      "ly": 0.24,
+      "lzKm": -0.024,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 21.97,
+      "elevDeg": 25.5,
+      "azimDeg": 64,
+      "dist": 4.8,
+      "lxKm": 0.247,
+      "ly": 0.24,
+      "lzKm": -0.024,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 23.5,
+      "elevDeg": 54,
+      "azimDeg": 100.4,
+      "dist": 14.8,
+      "lxKm": 0.6,
+      "ly": 0.06,
+      "lzKm": -0.25,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 25.57,
+      "elevDeg": 50,
+      "azimDeg": 141,
+      "dist": 14.2,
+      "lxKm": 0.25,
+      "ly": 0.06,
+      "lzKm": 0.6,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 27.44,
+      "elevDeg": 26,
+      "azimDeg": 168,
+      "dist": 4.9,
+      "lxKm": 0.084,
+      "ly": 0.24,
+      "lzKm": -0.612,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 30.99,
+      "elevDeg": 25.5,
+      "azimDeg": 182,
+      "dist": 4.8,
+      "lxKm": 0.084,
+      "ly": 0.24,
+      "lzKm": -0.612,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 32.52,
+      "elevDeg": 54,
+      "azimDeg": 219.1,
+      "dist": 14.8,
+      "lxKm": 0.45,
+      "ly": 0.06,
+      "lzKm": 0.55,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 34.59,
+      "elevDeg": 50,
+      "azimDeg": 260.4,
+      "dist": 14.2,
+      "lxKm": -0.55,
+      "ly": 0.06,
+      "lzKm": 0.4,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 36.46,
+      "elevDeg": 26,
+      "azimDeg": 288,
+      "dist": 4.9,
+      "lxKm": 0.356,
+      "ly": 0.24,
+      "lzKm": -1.209,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 40.01,
+      "elevDeg": 25.5,
+      "azimDeg": 274,
+      "dist": 4.8,
+      "lxKm": 0.356,
+      "ly": 0.24,
+      "lzKm": -1.209,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 41.68,
+      "elevDeg": 24,
+      "azimDeg": 308.1,
+      "dist": 6.4,
+      "lxKm": -0.341,
+      "ly": 0.18,
+      "lzKm": -0.325,
+      "fov": 31.4,
+      "hold": false
+    },
+    {
+      "t": 43.54,
+      "elevDeg": 26,
+      "azimDeg": 336,
+      "dist": 4.9,
+      "lxKm": -0.497,
+      "ly": 0.24,
+      "lzKm": 0.245,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 47.09,
+      "elevDeg": 25.5,
+      "azimDeg": 350,
+      "dist": 4.8,
+      "lxKm": -0.497,
+      "ly": 0.24,
+      "lzKm": 0.245,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 48.69,
+      "elevDeg": 86,
+      "azimDeg": 371.8,
+      "dist": 17.6,
+      "lxKm": -0.28,
+      "ly": 0,
+      "lzKm": -0.385,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 50.82,
+      "elevDeg": 86,
+      "azimDeg": 389.5,
+      "dist": 17.6,
+      "lxKm": 0.385,
+      "ly": 0,
+      "lzKm": 0.175,
+      "fov": 32.8,
+      "hold": false
+    },
+    {
+      "t": 52.42,
+      "elevDeg": 48,
+      "azimDeg": 397.8,
+      "dist": 10.2,
+      "lxKm": 0.381,
+      "ly": 0.12,
+      "lzKm": 0.627,
+      "fov": 31.8,
+      "hold": false
+    },
+    {
+      "t": 53.96,
+      "elevDeg": 26,
+      "azimDeg": 402,
+      "dist": 4.9,
+      "lxKm": 0.376,
+      "ly": 0.24,
+      "lzKm": 1.078,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 57.51,
+      "elevDeg": 25.5,
+      "azimDeg": 388,
+      "dist": 4.8,
+      "lxKm": 0.376,
+      "ly": 0.24,
+      "lzKm": 1.078,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 59.04,
+      "elevDeg": 54,
+      "azimDeg": 349.5,
+      "dist": 14.8,
+      "lxKm": 0.55,
+      "ly": 0.06,
+      "lzKm": 0.3,
+      "fov": 32.4,
+      "hold": false
+    },
+    {
+      "t": 61.11,
+      "elevDeg": 50,
+      "azimDeg": 306.6,
+      "dist": 14.2,
+      "lxKm": -0.45,
+      "ly": 0.06,
+      "lzKm": -0.35,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 62.98,
+      "elevDeg": 26,
+      "azimDeg": 278,
+      "dist": 4.9,
+      "lxKm": 0.642,
+      "ly": 0.24,
+      "lzKm": -0.701,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 66.53,
+      "elevDeg": 25.5,
+      "azimDeg": 292,
+      "dist": 4.8,
+      "lxKm": 0.642,
+      "ly": 0.24,
+      "lzKm": -0.701,
+      "fov": 31,
+      "hold": true
+    },
+    {
+      "t": 68.2,
+      "elevDeg": 52,
+      "azimDeg": 327.4,
+      "dist": 14.6,
+      "lxKm": -0.25,
+      "ly": 0.06,
+      "lzKm": 0.25,
+      "fov": 32.2,
+      "hold": false
+    },
+    {
+      "t": 70.13,
+      "elevDeg": 58,
+      "azimDeg": 360,
+      "dist": 16.4,
+      "lxKm": 0,
+      "ly": 0.05,
+      "lzKm": 0,
+      "fov": 32.6,
+      "hold": false
+    },
+    {
+      "t": 72.26,
+      "elevDeg": 87,
+      "azimDeg": 360,
+      "dist": 29.8,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.2,
+      "fov": 33.4,
+      "hold": false
+    },
+    {
+      "t": 74.46,
+      "elevDeg": 89.4,
+      "azimDeg": 360,
+      "dist": 32,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.2,
+      "fov": 33.5,
+      "hold": true
+    },
+    {
+      "t": 76.46,
+      "elevDeg": 89.4,
+      "azimDeg": 360,
+      "dist": 32,
+      "lxKm": 0,
+      "ly": 0,
+      "lzKm": 0.2,
+      "fov": 33.5,
+      "hold": true
+    }
+  ],
+  "captionHardCutOut": false,
+  "yearKeys": [
+    [
+      0,
+      1898
+    ],
+    [
+      24.01,
+      1979
+    ],
+    [
+      49.22,
+      1995
+    ],
+    [
+      67.86,
+      2026
+    ],
+    [
+      76.46,
+      2026
+    ]
+  ]
+}

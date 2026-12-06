@@ -37,6 +37,12 @@ node skills/paper-terrain/scripts/studio.mjs --places-dir docs/places --default 
 
 Open `http://127.0.0.1:4173/` to explore all places or open **Export** with 2-way saving to `story.json`.
 
+### Landmark stories
+
+A tour stop in `explorePlaces` can include a `history` object with a `title`, an array of `paragraphs`, and optional `photos` and `sources` arrays. A photo entry has a `file` relative to the place’s `assets` directory, a `caption`, a `date`, a `credit`, a `license`, and a `source` URL. Each history source has a `label` and `url`.
+
+Open Inwood in the local gallery and select **Dyckman Farmhouse Museum** in the landmark picker to try the example. The photo icon opens the story panel from the map caption. During a tour it pauses playback, and each image opens in a larger view when selected.
+
 After adding new places, rebuild the lightweight Home previews:
 
 ```bash
