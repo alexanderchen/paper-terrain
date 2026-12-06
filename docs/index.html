@@ -181,6 +181,85 @@
     .about-pop, .settings-pop { width: min(268px, calc(100vw - 24px)); }
     .pace-pop { width: min(264px, calc(100vw - 24px)); }
   }
+  .landmark-story-button {
+    position: absolute; left: 0; top: 0; z-index: 23; width: 42px; height: 42px;
+    display: grid; place-items: center; padding: 0; border: 1px solid #c6baaa; border-radius: 6px;
+    background: #f4efe6; color: #342b24; box-shadow: 0 3px 12px #1e16144d; cursor: pointer;
+  }
+  .landmark-story-button[hidden] { display: none; }
+  .landmark-story-button:hover { background: #eae0d2; }
+  .landmark-story-button:focus-visible { outline: 2px solid #a34124; outline-offset: 2px; }
+  .landmark-panel {
+    position: absolute; z-index: 24; top: 62px; right: 20px; width: min(365px, 42vw);
+    max-height: calc(100% - 148px); display: flex; flex-direction: column;
+    background: #f4efe6; color: #292521; border: 1px solid #c6baaa; border-radius: 8px;
+    box-shadow: 0 12px 38px #1e16143d; overflow: hidden;
+  }
+  .landmark-panel[hidden], .landmark-panel [hidden] { display: none; }
+  .landmark-picker { display: none; }
+  #landmarkPanel:not([hidden]):not(.collapsed) ~ #mapNavCtrl {
+    right: calc(min(365px, 42vw) + 28px);
+    bottom: 82px;
+  }
+  .landmark-panel.collapsed { width: auto; max-width: calc(100% - 40px); }
+  .landmark-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+  .landmark-header h2 { margin: 0; font: 650 18px/1.2 system-ui, sans-serif; }
+  .landmark-date { display: block; margin-bottom: 4px; color: #795136; font-size: 11px; }
+  .landmark-panel button {
+    flex: none; min-height: 34px; border: 1px solid #c9beaf; border-radius: 4px; background: #fffbf3;
+    color: #342b24; font: inherit; padding: 4px 8px; cursor: pointer;
+  }
+  .landmark-panel button:hover { background: #eae0d2; }
+  .landmark-panel :focus-visible { outline: 2px solid #8d422a; outline-offset: 1px; }
+  .landmark-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid #d7cec0; }
+  .landmark-photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .landmark-photos figure { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+  .landmark-photos img { width: 100%; height: clamp(115px, 23vh, 215px); display: block; object-fit: contain; background: #292521; }
+  .landmark-panel .landmark-photo-open {
+    position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0;
+    border-radius: 0; cursor: zoom-in;
+  }
+  .landmark-panel .landmark-photo-open[hidden] { display: none; }
+  .landmark-panel .landmark-photo-open:focus-visible { outline-offset: -3px; }
+  .landmark-photo-open .ico {
+    position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; padding: 4px;
+    border-radius: 4px; color: #fffaf0; background: #292521d9;
+  }
+  .landmark-photo-preview {
+    width: min(94vw, 1120px); max-width: none; max-height: calc(100dvh - 24px); overflow: auto;
+    padding: 0; border: 1px solid #c6baaa; border-radius: 8px; background: #f4efe6; color: #292521;
+  }
+  .landmark-photo-preview::backdrop { background: #181410db; }
+  .landmark-photo-preview form { display: flex; justify-content: flex-end; padding: 7px 10px; }
+  .landmark-photo-preview button {
+    min-height: 36px; padding: 4px 12px; border: 1px solid #c9beaf; border-radius: 4px;
+    background: #fffbf3; color: #342b24; font: inherit; cursor: pointer;
+  }
+  .landmark-photo-preview button:focus-visible { outline: 2px solid #8d422a; }
+  .landmark-photo-preview figure { margin: 0; }
+  .landmark-photo-preview img {
+    display: block; width: 100%; height: min(74dvh, 850px); object-fit: contain; background: #292521;
+  }
+  .landmark-photo-preview figcaption { padding: 10px 14px 13px; font: 14px/1.4 system-ui, sans-serif; }
+  .landmark-photo-preview a { color: #723e2a; text-decoration: underline; text-underline-offset: 2px; }
+  .landmark-photos figcaption { padding: 9px 14px 3px; font: 13px/1.35 system-ui, sans-serif; }
+  .landmark-credit { display: block; margin-top: 4px; font-size: 11px; }
+  .landmark-photo-nav { display: flex; align-items: center; justify-content: space-between; padding: 4px 14px 8px; font-size: 11px; }
+  .landmark-photo-nav button { min-width: 40px; }
+  .landmark-copy { padding: 5px 14px 15px; font: 14px/1.52 system-ui, sans-serif; }
+  .landmark-copy p { margin: 10px 0; }
+  .landmark-panel a { color: #723e2a; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 680px) {
+    .landmark-panel { top: auto; bottom: max(70px, calc(env(safe-area-inset-bottom) + 57px)); right: 8px;
+      width: calc(100% - 16px); max-height: min(58%, calc(100% - 132px)); }
+    .landmark-panel.collapsed { right: 54px; max-width: calc(100% - 62px); }
+    .landmark-picker:not([hidden]) {
+      display: block; position: absolute; top: 53px; left: 12px; z-index: 24; min-height: 34px;
+      max-width: calc(100% - 24px); padding: 4px 8px; border: 1px solid #c6baaa; border-radius: 4px;
+      background: #f4efe6; color: #292521; font: inherit;
+    }
+    #landmarkPanel:not([hidden]):not(.collapsed) ~ #mapNavCtrl { visibility: hidden; }
+  }
 </style>
 </head>
 <body>
@@ -258,6 +337,39 @@
         </div>
       </div>
     </div>
+
+    <select id="landmarkPicker" class="landmark-picker" aria-label="Choose landmark" hidden>
+      <option value="">Landmarks</option>
+    </select>
+    <button id="landmarkStoryButton" class="landmark-story-button" type="button"
+      aria-label="Open photos and story" title="Open photos and story" aria-controls="landmarkPanel" hidden>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="m6 13 4-4 3 3 2-2 3 3M6 17h12"/>
+        <circle cx="15.8" cy="7.1" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <aside id="landmarkPanel" class="landmark-panel" aria-labelledby="landmarkTitle" hidden>
+      <header class="landmark-header">
+        <div><span id="landmarkDate" class="landmark-date"></span><h2 id="landmarkTitle"></h2></div>
+        <button id="landmarkToggle" type="button" aria-expanded="false" aria-controls="landmarkBody">Read story</button>
+      </header>
+      <div id="landmarkBody" class="landmark-body" tabindex="0" hidden>
+        <div id="landmarkPhotos" class="landmark-photos" role="region" aria-label="Landmark photographs" tabindex="0"></div>
+        <div id="landmarkPhotoNav" class="landmark-photo-nav">
+          <button id="landmarkPrev" type="button" aria-label="Previous photo">←</button>
+          <span id="landmarkPhotoCount" aria-live="polite"></span>
+          <button id="landmarkNext" type="button" aria-label="Next photo">→</button>
+        </div>
+        <div id="landmarkCopy" class="landmark-copy"></div>
+      </div>
+    </aside>
+
+    <dialog id="landmarkPhotoPreview" class="landmark-photo-preview" aria-label="Enlarged landmark photo">
+      <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
+      <figure><img id="landmarkPreviewImage" alt=""><figcaption id="landmarkPreviewCaption"></figcaption></figure>
+    </dialog>
 
     <!-- Unified Bottom Horizontal Map + Event Dot Timeline (shared across Explore & Studio) -->
     <div id="horizonDock" class="glass horizon-dock">
@@ -955,9 +1067,211 @@ async function init() {
   // Chronological events (pure caption-only UX — zero separate title vs subtitle!)
   const places = (story.explorePlaces || story.historicalEvents || []).map(p => ({
     year: p.year || '', caption: p.caption || '', xKm: p.xKm, zKm: p.zKm,
+    history: p.history,
     era: p.era === 'Today' ? '2026' : (p.era || mapEntries[0]?.label || '2026'),
     elev: p.elev, azim: p.azim, yearNum: parseYearNum(p.year),
   })).sort((a, b) => a.yearNum - b.yearNum);
+
+  const landmarkPicker = document.getElementById('landmarkPicker');
+  landmarkPicker.replaceChildren(new Option('Landmarks', ''));
+  places.forEach((place, index) => {
+    if (place.history?.title) landmarkPicker.add(new Option(place.history.title, String(index)));
+  });
+  landmarkPicker.hidden = thumbMode || landmarkPicker.options.length === 1;
+  landmarkPicker.addEventListener('change', () => {
+    if (landmarkPicker.value) focusPlace(places[Number(landmarkPicker.value)]);
+    else clearPlacePin();
+  }, { signal });
+
+  const landmarkStoryButton = document.getElementById('landmarkStoryButton');
+  const landmarkPanel = document.getElementById('landmarkPanel');
+  const landmarkBody = document.getElementById('landmarkBody');
+  const landmarkToggle = document.getElementById('landmarkToggle');
+  const landmarkPhotos = document.getElementById('landmarkPhotos');
+  const landmarkPhotoNav = document.getElementById('landmarkPhotoNav');
+  const landmarkPhotoCount = document.getElementById('landmarkPhotoCount');
+  const landmarkCopy = document.getElementById('landmarkCopy');
+  const landmarkPhotoPreview = document.getElementById('landmarkPhotoPreview');
+  const landmarkPreviewImage = document.getElementById('landmarkPreviewImage');
+  const landmarkPreviewCaption = document.getElementById('landmarkPreviewCaption');
+  landmarkPhotoPreview.addEventListener('click', e => {
+    if (e.target === landmarkPhotoPreview) landmarkPhotoPreview.close();
+  }, { signal });
+  const { assetUrl } = getPlaceUrls(placeId);
+  let selectedLandmark = null, tourLandmark = null, storyButtonLandmark = null;
+  const captionRight = new THREE.Vector3();
+  const captionLeft = new THREE.Vector3();
+
+  function syncLandmarkStoryButton() {
+    const place = filmActive ? tourLandmark : activePlace;
+    if (thumbMode || studioActive || !place?.history?.title || !holoGroup.visible || holoMat.opacity < 0.15 || !landmarkPanel.hidden) {
+      landmarkStoryButton.hidden = true;
+      return;
+    }
+    camera.updateMatrixWorld();
+    holoPanel.localToWorld(captionRight.set(0.5, 0, 0)).project(camera);
+    holoPanel.localToWorld(captionLeft.set(-0.5, 0, 0)).project(camera);
+    const width = viewportEl.clientWidth, height = viewportEl.clientHeight;
+    const size = 42, gap = 4, inset = 8;
+    const right = (captionRight.x + 1) * width / 2;
+    const left = (captionLeft.x + 1) * width / 2;
+    const centerY = (1 - captionRight.y) * height / 2;
+    if (captionRight.z > 1 || captionRight.z < -1 || right < 0 || left > width || centerY < 0 || centerY > height) {
+      landmarkStoryButton.hidden = true;
+      return;
+    }
+    if (storyButtonLandmark !== place) {
+      storyButtonLandmark = place;
+      landmarkStoryButton.setAttribute('aria-label', `Open photos and story for ${place.history.title}`);
+    }
+    landmarkStoryButton.hidden = false;
+    const fitsRight = right + gap + size <= width - inset;
+    const fitsLeft = left - gap - size >= inset;
+    const x = fitsRight ? right + gap : fitsLeft ? left - gap - size : width - size - inset;
+    const y = fitsRight || fitsLeft ? centerY - size / 2 : centerY - size - 26;
+    landmarkStoryButton.style.transform = `translate3d(${Math.round(clamp(x, inset, width - size - inset))}px,${Math.round(clamp(y, 56, height - size - 76))}px,0)`;
+  }
+
+  function setLandmarkExpanded(expanded) {
+    landmarkBody.hidden = !expanded;
+    landmarkPanel.classList.toggle('collapsed', !expanded);
+    landmarkToggle.setAttribute('aria-expanded', String(expanded));
+    landmarkToggle.textContent = expanded ? 'Collapse' : 'Read story';
+  }
+
+  function hideLandmark() {
+    if (landmarkPhotoPreview.open) landmarkPhotoPreview.close();
+    landmarkStoryButton.hidden = true;
+    landmarkPanel.hidden = true;
+    selectedLandmark = null;
+    landmarkPicker.value = '';
+    landmarkPhotos.replaceChildren();
+    landmarkCopy.replaceChildren();
+    setLandmarkExpanded(false);
+  }
+
+  function collapseLandmark() {
+    setLandmarkExpanded(false);
+    activePlace = null; targetDim = 0; holoGroup.visible = false;
+    Object.assign(tgt, restCam, { dist: 27 / Math.min(1, camera.aspect) });
+    syncViewSeg(false);
+  }
+
+  function appendLandmarkLink(container, label, href) {
+    if (typeof href !== 'string' || !/^https:\/\//i.test(href)) {
+      container.append(label);
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    container.append(link);
+  }
+
+  function showLandmark(place) {
+    const details = place.history;
+    if (!details?.title || thumbMode) { hideLandmark(); return; }
+    landmarkStoryButton.hidden = true;
+    landmarkPanel.hidden = false;
+    if (selectedLandmark === place) { setLandmarkExpanded(true); return; }
+
+    selectedLandmark = place;
+    landmarkPicker.value = String(places.indexOf(place));
+    document.getElementById('landmarkTitle').textContent = details.title;
+    document.getElementById('landmarkDate').textContent = place.year.replace(/:$/, '');
+    const photos = (details.photos || []).filter(photo => photo.file);
+    landmarkPhotos.replaceChildren();
+    photos.forEach((photo, index) => {
+      const figure = document.createElement('figure');
+      const img = document.createElement('img');
+      img.alt = photo.alt || photo.caption || '';
+      if (index > 0) img.loading = 'lazy';
+      img.src = assetUrl(photo.file);
+      const caption = document.createElement('figcaption');
+      caption.textContent = [photo.date, photo.caption].filter(Boolean).join(' · ');
+      const credit = document.createElement('span');
+      credit.className = 'landmark-credit';
+      if (photo.credit) appendLandmarkLink(credit, photo.credit, photo.source);
+      if (photo.license) credit.append(' · ' + photo.license);
+      caption.append(credit);
+      const openPhoto = document.createElement('button');
+      openPhoto.type = 'button';
+      openPhoto.className = 'landmark-photo-open';
+      openPhoto.setAttribute('aria-label', img.alt ? `Enlarge photo: ${img.alt}` : 'Enlarge photo');
+      openPhoto.setAttribute('aria-haspopup', 'dialog');
+      openPhoto.setAttribute('aria-controls', 'landmarkPhotoPreview');
+      openPhoto.title = 'Enlarge photo';
+      openPhoto.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6m0 6v6h-6m-6 0H3v-6"/></svg>';
+      openPhoto.prepend(img);
+      openPhoto.addEventListener('click', () => {
+        landmarkPreviewImage.src = img.currentSrc || img.src;
+        landmarkPreviewImage.alt = img.alt;
+        landmarkPreviewCaption.replaceChildren(...caption.cloneNode(true).childNodes);
+        landmarkPhotoPreview.showModal();
+      });
+      img.addEventListener('error', () => {
+        openPhoto.hidden = true;
+        const fallback = document.createElement('span');
+        appendLandmarkLink(fallback, 'Photo unavailable. Open the source record.', photo.source);
+        caption.prepend(fallback, document.createElement('br'));
+      }, { once: true });
+      figure.append(openPhoto, caption);
+      landmarkPhotos.append(figure);
+    });
+    landmarkPhotos.hidden = !photos.length;
+    landmarkPhotoNav.hidden = photos.length < 2;
+    landmarkPhotoCount.textContent = photos.length ? '1 / ' + photos.length : '';
+
+    landmarkCopy.replaceChildren();
+    for (const text of details.paragraphs || []) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      landmarkCopy.append(p);
+    }
+    if (details.sources?.length) {
+      const sourceLine = document.createElement('p');
+      details.sources.forEach(({ label, url }, i) => {
+        if (i) sourceLine.append(' · ');
+        appendLandmarkLink(sourceLine, label, url);
+      });
+      landmarkCopy.append(sourceLine);
+    }
+    setLandmarkExpanded(true);
+    landmarkBody.scrollTop = 0;
+    landmarkPhotos.scrollLeft = 0;
+  }
+
+  landmarkStoryButton.addEventListener('click', () => {
+    if (landmarkStoryButton.hidden || !storyButtonLandmark) return;
+    if (filmPlaying) setFilmPlaying(false);
+    showLandmark(storyButtonLandmark);
+    landmarkToggle.focus({ preventScroll: true });
+  }, { signal });
+  landmarkToggle.addEventListener('click', () => {
+    if (landmarkBody.hidden) focusPlace(selectedLandmark, { expandHistory: true });
+    else collapseLandmark();
+  }, { signal });
+  function changePhoto(direction) {
+    const width = landmarkPhotos.clientWidth;
+    if (!width) return;
+    const count = landmarkPhotos.childElementCount;
+    const index = Math.round(landmarkPhotos.scrollLeft / width);
+    const next = (index + direction + count) % count;
+    landmarkPhotos.scrollTo({ left: next * width, behavior: 'instant' });
+  }
+  document.getElementById('landmarkPrev').addEventListener('click', () => changePhoto(-1), { signal });
+  document.getElementById('landmarkNext').addEventListener('click', () => changePhoto(1), { signal });
+  landmarkPhotos.addEventListener('scroll', () => {
+    const width = landmarkPhotos.clientWidth;
+    if (width) landmarkPhotoCount.textContent = (1 + Math.round(landmarkPhotos.scrollLeft / width)) + ' / ' + landmarkPhotos.childElementCount;
+  }, { signal });
+  landmarkPhotos.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    changePhoto(e.key === 'ArrowLeft' ? -1 : 1);
+  }, { signal });
 
   // Unified chronological timeline stops (Map Edition nodes + Event Dots in exact rail order!)
   let timelineStops = [];
@@ -1123,6 +1437,7 @@ async function init() {
   };
 
   function syncFilmTime(t, instant = false) {
+    if (selectedLandmark) hideLandmark();
     if (!activePlan) rebuildPlan();
     const dur = activePlan.duration || 75;
     curT = clamp(t, 0, dur);
@@ -1156,6 +1471,10 @@ async function init() {
     const evs = activePlan.events || [];
     const evIdx = evs.findIndex(e => curT >= e.tStart && curT < e.tEnd);
     const ev = evIdx >= 0 ? evs[evIdx] : null;
+    const matchingEvents = ev ? [ev] : [];
+    tourLandmark = !studioActive && ev?.history?.title
+      ? places.find(place => place.history?.title && matchPlaceEvent(place, matchingEvents)) || null
+      : null;
     if (filmPlaying) {
       paperAudio.syncDrone(true, curT, dur);
       if (ev) {
@@ -1170,7 +1489,7 @@ async function init() {
     }
 
     document.querySelectorAll('#horizonRail .ev-dot-hit').forEach(d => {
-      d.classList.toggle('active', Boolean(ev && d._place && matchPlaceEvent(d._place, [ev])));
+      d.classList.toggle('active', Boolean(ev && d._place && matchPlaceEvent(d._place, matchingEvents)));
     });
 
     if (ev && !studioPathOverview) {
@@ -1249,6 +1568,7 @@ async function init() {
   }
 
   function clearPlacePin() {
+    hideLandmark();
     exitFilmToExplore();
     activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
     document.querySelectorAll('.ev-dot-hit').forEach(x => x.classList.remove('active'));
@@ -1277,7 +1597,7 @@ async function init() {
     syncViewSeg(false);
   }
 
-  function focusPlace(pl) {
+  function focusPlace(pl, { expandHistory = false } = {}) {
     if (studioActive) {
       const ev = matchPlaceEvent(pl, activePlan?.events);
       if (ev) {
@@ -1308,6 +1628,14 @@ async function init() {
       tgt.lx = pl.xKm * KM_TO_WORLD; tgt.lz = pl.zKm * KM_TO_WORLD; tgt.ly = clear.ly;
       tgt.dist = 4.5; tgt.elev = clear.elev; tgt.azim = goalAz;
       renderHoloPanel(`${pl.year ? pl.year + ' ' : ''}${pl.caption}`, pl.xKm, pl.zKm, goalAz, 1.0);
+    }
+    if (expandHistory) {
+      showLandmark(pl);
+    } else {
+      if (selectedLandmark && selectedLandmark !== pl) hideLandmark();
+      landmarkPanel.hidden = true;
+      setLandmarkExpanded(false);
+      landmarkPicker.value = pl.history?.title ? String(places.indexOf(pl)) : '';
     }
     paperAudio.playCaptionTyping(pl.caption, Math.max(0, places.indexOf(pl)));
   }
@@ -1395,6 +1723,7 @@ async function init() {
       const btn = document.createElement('button');
       btn.className = `ev-dot-hit ${isPre ? 'pre' : ''} ${activePlace === pl ? 'active' : ''}`;
       btn.style.left = `${pct}%`;
+      btn.setAttribute('aria-label', [pl.year, pl.caption].filter(Boolean).join(' '));
       btn._place = pl;
       btn._pct = pct;
       btn.innerHTML = '<span class="ev-dot"></span>';
@@ -1529,19 +1858,23 @@ async function init() {
 
   // Keyboard navigation along the timeline + zoom (+ / -) + reset (0)
   window.addEventListener('keydown', e => {
+    if (landmarkPhotoPreview.open) return;
     const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
     if (e.key === 'Escape') {
       const anyPopOpen = Boolean(document.querySelector('.city-menu.open, .settings-pop.open, .about-pop.open, .pace-pop.open, .ev-pop.open, .render-pop.open'));
       if (anyPopOpen) {
         document.querySelectorAll('.open').forEach(el => el.classList.remove('open'));
         return;
       }
+      if (selectedLandmark && !landmarkBody.hidden) { collapseLandmark(); landmarkToggle.focus(); return; }
+      if (selectedLandmark && !landmarkPanel.hidden) { hideLandmark(); return; }
       if (studioActive) { setStudioMode(false); return; }
-      if (activePlace || filmPlaying) { clearPlacePin(); return; }
+      if (activePlace || filmActive) { clearPlacePin(); return; }
       if (placesList.length >= 2) { openHome(true); return; }
     }
-    if (e.code === 'Space' && !document.getElementById('horizonDock').classList.contains('hidden')) {
+    if (landmarkPanel.contains(e.target) || e.target === landmarkStoryButton) return;
+    if (e.code === 'Space' && !e.target.closest?.('button, a') && !document.getElementById('horizonDock').classList.contains('hidden')) {
       e.preventDefault(); setFilmPlaying(!filmPlaying); return;
     }
     if (!studioActive && !e.metaKey && !e.ctrlKey) {
@@ -1809,6 +2142,8 @@ async function init() {
     if (flag === studioActive) return;
     setFilmPlaying(false);
     if (flag) {
+      hideLandmark();
+      landmarkPicker.hidden = true;
       studioActive = true;
       activePlace = null; targetDim = 0; holoGroup.visible = false; setHoloOpacity(1.0);
       if (studioToggleBtn) studioToggleBtn.style.display = 'none';
@@ -1860,6 +2195,7 @@ async function init() {
       } catch (e) {
         console.error('Editor module failed:', e);
         studioActive = false;
+        landmarkPicker.hidden = thumbMode || landmarkPicker.options.length === 1;
         if (studioToggleBtn && !thumbMode) studioToggleBtn.style.display = 'inline-flex';
         if (mapNavCtrl && !thumbMode) mapNavCtrl.classList.add('show');
         if (navPill && !thumbMode) navPill.style.display = '';
@@ -1867,6 +2203,7 @@ async function init() {
       }
     } else {
       studioActive = false;
+      landmarkPicker.hidden = thumbMode || landmarkPicker.options.length === 1;
       if (editorCleanup) { try { editorCleanup(); } catch {} editorCleanup = null; }
       if (studioConsoleSlot) studioConsoleSlot.innerHTML = '';
       studioFilterFn = null; studioOnTimeSync = null; studioOnPlanRebuilt = null; studioPathOverview = false;
@@ -1938,6 +2275,7 @@ async function init() {
       const portraitCapScale = camera.aspect < 0.92 ? clamp(camera.aspect * 1.32, 0.74, 1.0) : 1.0;
       holoGroup.scale.setScalar(clamp(camToPin / 4.75, 0.72, 3.6) * portraitCapScale);
     }
+    syncLandmarkStoryButton();
     if (dofEnabled && dofRT) {
       const dofFadeIn = handoffCam ? smoothstep(0.0, 0.45, mountElapsed) : 1.0;
       dofMat.uniforms.uFocusDist.value = cam.dist;
@@ -1965,6 +2303,8 @@ async function init() {
     if (studioToggleBtn) studioToggleBtn.style.display = 'none';
     if (mapNavCtrl) mapNavCtrl.classList.remove('show');
     canvas.style.touchAction = '';
+    hideLandmark();
+    landmarkPicker.hidden = true;
     ac.abort();
     ro.disconnect();
     canvas.onmousedown = null;
