@@ -161,7 +161,6 @@ function startStaticServer(storyPath, assetsDir) {
     if (u.pathname === '/' || u.pathname === '/index.html') filePath = path.join(SKILL_DIR, 'resources', 'viewer.html');
     else if (u.pathname === '/story.json') filePath = storyPath;
     else if (u.pathname.startsWith('/vendor/')) filePath = path.join(SKILL_DIR, 'resources', u.pathname);
-    else if (u.pathname.startsWith('/fonts/')) filePath = path.join(SKILL_DIR, 'resources', u.pathname);
     else if (u.pathname.startsWith('/assets/')) filePath = path.join(assetsDir, u.pathname.slice('/assets/'.length));
     if (!filePath || !fs.existsSync(filePath)) { res.writeHead(404); res.end('Not found'); return; }
     res.writeHead(200, { 'Content-Type': mime[path.extname(filePath)] || 'application/octet-stream' });

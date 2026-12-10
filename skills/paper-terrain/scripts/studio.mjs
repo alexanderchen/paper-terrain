@@ -227,7 +227,7 @@ const server = http.createServer((req, res) => {
   else if (u.pathname === '/browser_render.js') filePath = path.join(SKILL_DIR, 'resources', 'browser_render.js');
   else if (u.pathname === '/viewer') filePath = path.join(SKILL_DIR, 'resources', 'viewer.html');
   else if (u.pathname === '/story.json' && active) filePath = active.story;
-  else if (u.pathname.startsWith('/vendor/') || u.pathname.startsWith('/fonts/')) filePath = path.join(SKILL_DIR, 'resources', u.pathname);
+  else if (u.pathname.startsWith('/vendor/')) filePath = path.join(SKILL_DIR, 'resources', u.pathname);
   else if (u.pathname.startsWith('/assets/') && active) filePath = path.join(active.assets, u.pathname.slice('/assets/'.length));
 
   if (!filePath || !fs.existsSync(filePath)) {

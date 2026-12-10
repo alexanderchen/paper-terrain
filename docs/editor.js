@@ -32,7 +32,7 @@ const EDITOR_CSS = `
   .ev-pop-list.dimmed { opacity: 0.36; pointer-events: none; }
   .ev-pop-row { padding: 7px 12px; display: grid; grid-template-columns: 18px 54px 1fr; gap: 8px; align-items: start; font-size: 12.5px; }
   .ev-pop-row:hover { background: rgba(255,255,255,0.04); }
-  .ev-pop-yr { font-family: 'GSM', monospace; font-size: 11.5px; color: #9A958E; padding-top: 2px; }
+  .ev-pop-yr { font-family: 'Google Sans Code', monospace; font-size: 11.5px; color: #9A958E; padding-top: 2px; }
   .ev-pop-cap { color: #E2DDD4; line-height: 1.35; outline: none; }
   .ev-pop-cap:focus { color: #FFF; background: rgba(255,255,255,0.07); padding: 1px 4px; border-radius: 2px; }
 
@@ -40,19 +40,19 @@ const EDITOR_CSS = `
   .render-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 256px; padding: 12px 14px; display: none; flex-direction: column; gap: 10px; z-index: 55; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
   .render-pop.open { display: flex; }
   .sp-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #EAE5DC; }
-  .sp-hdr-sub { font-family: 'GSM', monospace; font-size: 11.5px; color: #8A857E; }
+  .sp-hdr-sub { font-family: 'Google Sans Code', monospace; font-size: 11.5px; color: #8A857E; }
   .rp-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: #181818; padding: 2px; border-radius: 5px; border: 1px solid #262626; }
   .rp-seg.two { grid-template-columns: repeat(2, 1fr); }
-  .rp-opt { border: 0; border-radius: 4px; padding: 5px 4px; font-family: 'GSM', monospace; font-size: 11px; color: #A8A298; background: transparent; }
+  .rp-opt { border: 0; border-radius: 4px; padding: 5px 4px; font-family: 'Google Sans Code', monospace; font-size: 11px; color: #A8A298; background: transparent; }
   .rp-opt:hover { color: #FFF; background: rgba(255,255,255,0.06); }
   .rp-opt.active { background: #F5F2EC; color: #121212; }
   .rp-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.14); border-radius: 2px; overflow: hidden; }
   .rp-fill { height: 100%; background: #DA623E; width: 0%; transition: width 0.25s; }
-  .rp-status { font-family: 'GSM', monospace; font-size: 10.5px; color: #B8B2A8; }
+  .rp-status { font-family: 'Google Sans Code', monospace; font-size: 10.5px; color: #B8B2A8; }
 
   .crop-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
   .crop-frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-  .crop-tag { position: absolute; top: 8px; right: 10px; font-family: 'GSM', monospace; font-size: 10px; color: rgba(255,255,255,0.62); text-shadow: 0 1px 3px rgba(0,0,0,0.65); letter-spacing: 0.04em; }
+  .crop-tag { position: absolute; top: 8px; right: 10px; font-family: 'Google Sans Code', monospace; font-size: 10px; color: rgba(255,255,255,0.62); text-shadow: 0 1px 3px rgba(0,0,0,0.65); letter-spacing: 0.04em; }
 `;
 
 export function mountEditor(ctx) {

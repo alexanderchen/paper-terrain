@@ -344,7 +344,7 @@ export async function mountHomeGallery({
       .row-caret.left { left: 20px; }
       .row-caret.right { right: 20px; }
       .row-caret.off { opacity: 0.18; pointer-events: none; }
-      .row-counter { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 28; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(24,22,20,0.52); pointer-events: none; transition: opacity 0.18s; }
+      .row-counter { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 28; font-family: 'Google Sans Code', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(24,22,20,0.52); pointer-events: none; transition: opacity 0.18s; }
       .grid-scroll-track { position: absolute; top: 76px; bottom: 28px; right: 12px; width: 4px; border-radius: 99px; background: rgba(24,22,20,0.08); z-index: 26; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
       .grid-scroll-track.show { opacity: 1; }
       .grid-scroll-thumb { position: absolute; left: 0; right: 0; border-radius: 99px; background: rgba(24,22,20,0.34); min-height: 28px; }

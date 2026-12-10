@@ -21,7 +21,7 @@ Transform any place into a tactile **3D sculpted terrain + historical map crossf
   - `editor.js`: Browser **Export** mode (`?edit=1`, desktop only) with letterboxed `1:1 | 16:9 | 4:3 | 9:16` WYSIWYG stage, `[ Camera | 3D Path ]` visualizer, non-destructive `Places` master toggle & checklist, `Save`/`Revert`, and 1-click **Render MP4**.
   - `browser_render.js`: Deterministic offline in-browser WebCodecs H.264 + `OfflineAudioContext` 48 kHz AAC MP4 exporter (`mp4-muxer`) with minimalist floating decade-tick timeline rail (dynamic dashed breaks for large empty gaps, smoothstep caption-synced playhead, clean finale fade-out).
   - `audio.js`: Native Web Audio engine + `renderOfflineAudio()` mirroring `generate_audio.py` 1:1.
-  - `viewer.html`, `vendor/` (Three.js r170 + `mp4-muxer`), `fonts/` (Google Sans + Google Sans Mono).
+  - `viewer.html`, `vendor/` (Three.js r170 + `mp4-muxer`); typography loads `Google Sans` + `Google Sans Code` via Google Fonts.
 - **`scripts/`**: `studio.mjs` (local Explorer + Export + `/api/render`), `batch_export.mjs` (zero-dep headless batch 1440p MP4 exporter matching browser Export 1:1 + optional `--drive-folder`), `build_previews.mjs` (`512px` WebP + `64×64` DEM preview generator), `render.mjs`, `generate_audio.py`.
 
 ## Core Visual, Scale, Elevation & Research Principles

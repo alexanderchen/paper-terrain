@@ -313,7 +313,7 @@ export async function renderBrowserMp4({
         }
 
         // Clean white text labels below the rail (including start year and most recent year at end)
-        octx.font = `500 ${(12 * pScale).toFixed(1)}px GSM, monospace`;
+        octx.font = `500 ${(12 * pScale).toFixed(1)}px "Google Sans Code", monospace`;
         octx.textAlign = 'center';
         octx.textBaseline = 'top';
         octx.fillStyle = `rgba(255,255,255,${(0.92 * railA).toFixed(3)})`;

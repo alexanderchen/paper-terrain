@@ -4,11 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Paper Terrain — 3D Historical Map Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&family=Google+Sans+Code:wght@500&display=swap" />
 <style>
-  @font-face { font-family: 'GS'; src: url('./fonts/GoogleSans-Medium.ttf') format('truetype'); font-weight: 500; }
-  @font-face { font-family: 'GSM'; src: url('./fonts/GoogleSansMono-Medium.ttf') format('truetype'); font-weight: 500; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101010; font-family: 'GS', -apple-system, sans-serif; color: #F5F2EC; user-select: none; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101010; font-family: 'Google Sans', -apple-system, sans-serif; color: #F5F2EC; user-select: none; }
 
   .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
   .viewport { flex: 1; min-width: 0; min-height: 0; position: relative; background: #B8B5AF; overflow: hidden; }
@@ -30,28 +31,28 @@
   /* Quiet viewport-corner chrome (Unified Swiss Editorial Breadcrumb — zero-jump between Home & Place!) */
   .top-left { position: absolute; top: 21px; left: 22px; z-index: 30; }
   .nav-pill { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 0; padding: 0; }
-  .brand-mark { font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; text-decoration: none; color: rgba(24, 22, 20, 0.54); padding: 3px 0; border-bottom: 1px solid transparent; transition: color 0.16s, border-color 0.16s; white-space: nowrap; line-height: 1.2; }
+  .brand-mark { font-family: 'Google Sans Code', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; text-decoration: none; color: rgba(24, 22, 20, 0.54); padding: 3px 0; border-bottom: 1px solid transparent; transition: color 0.16s, border-color 0.16s; white-space: nowrap; line-height: 1.2; }
   .brand-mark:hover { color: #0E0D0C; border-bottom-color: rgba(16, 15, 14, 0.85); }
   .nav-pill.on-home .brand-mark { color: rgba(24, 22, 20, 0.72); }
   .nav-pill.on-home .brand-mark:hover { color: #0E0D0C; border-bottom-color: rgba(16, 15, 14, 0.85); }
-  .nav-sep { font-family: 'GSM', monospace; font-size: 12px; color: rgba(24, 22, 20, 0.28); user-select: none; line-height: 1.2; }
+  .nav-sep { font-family: 'Google Sans Code', monospace; font-size: 12px; color: rgba(24, 22, 20, 0.28); user-select: none; line-height: 1.2; }
   .viewport.studio-matte .brand-mark { color: rgba(245, 242, 236, 0.56); }
   .viewport.studio-matte .brand-mark:hover { color: #FFF; border-bottom-color: rgba(245, 242, 236, 0.45); }
   .viewport.studio-matte .nav-sep { color: rgba(245, 242, 236, 0.28); }
   .studio-back-pill { display: none; align-items: center; gap: 10px; }
   .studio-back-pill.show { display: inline-flex; }
-  .studio-back-btn { border: 0; border-radius: 0; padding: 3px 0; font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; gap: 6px; color: rgba(245, 242, 236, 0.88); background: transparent; border-bottom: 1px solid rgba(245, 242, 236, 0.34); line-height: 1.2; transition: color 0.14s, border-color 0.14s; }
+  .studio-back-btn { border: 0; border-radius: 0; padding: 3px 0; font-family: 'Google Sans Code', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; gap: 6px; color: rgba(245, 242, 236, 0.88); background: transparent; border-bottom: 1px solid rgba(245, 242, 236, 0.34); line-height: 1.2; transition: color 0.14s, border-color 0.14s; }
   .studio-back-btn:hover { background: transparent; color: #FFF; border-bottom-color: rgba(255, 255, 255, 0.88); }
-  .studio-mode-lbl { font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; color: rgba(245, 242, 236, 0.44); line-height: 1.2; }
+  .studio-mode-lbl { font-family: 'Google Sans Code', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; color: rgba(245, 242, 236, 0.44); line-height: 1.2; }
   .top-right { position: absolute; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 6px; }
   .top-right .icon-btn { color: #E2DDD4; }
   .studio-console-slot { display: inline-flex; align-items: center; gap: 6px; }
-  .studio-toggle-btn { height: 32px; padding: 0 11px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.04em; color: #E2DDD4; border: 1px solid rgba(255,255,255,0.12); }
+  .studio-toggle-btn { height: 32px; padding: 0 11px; font-family: 'Google Sans Code', monospace; font-size: 11px; letter-spacing: 0.04em; color: #E2DDD4; border: 1px solid rgba(255,255,255,0.12); }
   .studio-toggle-btn:hover { color: #FFF; background: rgba(255,255,255,0.10); }
 
   /* Integrated Underlined Editorial City Selector (unified GSM monospace) */
   .city-wrap { position: relative; }
-  .city-btn { border: 0; border-radius: 0; padding: 3px 0; font-family: 'GSM', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; gap: 5px; color: rgba(20, 18, 16, 0.90); background: transparent; border-bottom: 1px solid rgba(24, 22, 20, 0.34); line-height: 1.2; transition: color 0.14s, border-color 0.14s; }
+  .city-btn { border: 0; border-radius: 0; padding: 3px 0; font-family: 'Google Sans Code', monospace; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; gap: 5px; color: rgba(20, 18, 16, 0.90); background: transparent; border-bottom: 1px solid rgba(24, 22, 20, 0.34); line-height: 1.2; transition: color 0.14s, border-color 0.14s; }
   .city-btn:hover { background: transparent; color: #0E0D0C; border-bottom-color: rgba(16, 15, 14, 0.82); }
   .nav-pill.on-home .city-btn { color: rgba(24, 22, 20, 0.46); border-bottom-color: rgba(24, 22, 20, 0.22); }
   .nav-pill.on-home .city-btn:hover { color: rgba(16, 15, 14, 0.92); border-bottom-color: rgba(16, 15, 14, 0.72); }
@@ -85,7 +86,7 @@
   .rewind-btn { width: 44px; height: 54px; flex-shrink: 0; padding: 0; border: 0; border-right: 1px solid rgba(255,255,255,0.10); border-radius: 0; background: transparent; color: #CFC9BF; }
   .rewind-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .rewind-btn .ico { width: 18px; height: 18px; }
-  .dock-tc { font-family: 'GSM', monospace; font-size: 11px; color: #9A958E; flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  .dock-tc { font-family: 'Google Sans Code', monospace; font-size: 11px; color: #9A958E; flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
   .dock-tc .tc-cur { color: #EAE5DC; }
   .horizon-rail-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; cursor: pointer; }
   .rail-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.22); pointer-events: none; }
@@ -94,7 +95,7 @@
   .rail-playhead.show { opacity: 1; }
   .rail-playhead::before { content: ''; position: absolute; top: -2px; left: -3.5px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #FFF; }
 
-  .map-node { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 4; font-family: 'GSM', monospace; font-size: 11px; color: #D8D2C8; background: #1B1A19; border: 1px solid rgba(255,255,255,0.24); border-radius: 4px; padding: 4px 8px; line-height: 1; transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s; }
+  .map-node { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 4; font-family: 'Google Sans Code', monospace; font-size: 11px; color: #D8D2C8; background: #1B1A19; border: 1px solid rgba(255,255,255,0.24); border-radius: 4px; padding: 4px 8px; line-height: 1; transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s; }
   .map-node:hover { background: #2A2826; border-color: rgba(255,255,255,0.50); color: #FFF; transform: translate(-50%, -50%) scale(1.04); }
   .map-node.active { background: #DA623E; border-color: #DA623E; color: #FFF; }
 
@@ -108,7 +109,7 @@
 
   /* Universal Pacing Pill (1x) + Popover on right end of shared timeline */
   .pace-wrap { position: relative; flex-shrink: 0; }
-  .pace-pill { font-family: 'GSM', monospace; font-size: 11px; color: #C5BFB5; border: 1px solid rgba(255,255,255,0.14); border-radius: 5px; padding: 4px 8px; min-width: 38px; justify-content: center; background: rgba(255,255,255,0.04); }
+  .pace-pill { font-family: 'Google Sans Code', monospace; font-size: 11px; color: #C5BFB5; border: 1px solid rgba(255,255,255,0.14); border-radius: 5px; padding: 4px 8px; min-width: 38px; justify-content: center; background: rgba(255,255,255,0.04); }
   .pace-pill:hover { background: rgba(255,255,255,0.11); color: #FFF; border-color: rgba(255,255,255,0.28); }
   .pace-pill.custom { color: #FFF; border-color: rgba(218, 98, 62, 0.72); background: rgba(218, 98, 62, 0.18); }
   .pace-pop { position: absolute; bottom: calc(100% + 14px); right: 0; width: 264px; padding: 13px 15px; display: none; flex-direction: column; gap: 12px; z-index: 52; background: rgba(16, 15, 14, 0.84); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
@@ -116,9 +117,9 @@
   .pace-hdr { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #EAE5DC; }
   .pace-row { display: flex; flex-direction: column; gap: 6px; }
   .pace-lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: #E2DDD4; }
-  .pace-val { font-family: 'GSM', monospace; font-size: 12px; color: #F5F2EC; }
+  .pace-val { font-family: 'Google Sans Code', monospace; font-size: 12px; color: #F5F2EC; }
   .pace-rng { width: 100%; accent-color: #DA623E; cursor: pointer; height: 4px; }
-  .pace-scale { display: flex; justify-content: space-between; font-family: 'GSM', monospace; font-size: 10.5px; color: #7A756E; }
+  .pace-scale { display: flex; justify-content: space-between; font-family: 'Google Sans Code', monospace; font-size: 10.5px; color: #7A756E; }
 
   /* Whisper-quiet caption-only hover tooltip above the rail */
   .ev-tip { position: absolute; bottom: calc(100% + 10px); transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity 0.12s; background: rgba(14, 14, 16, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 6px 12px; font-size: 13px; color: #FFFFFF; white-space: nowrap; max-width: min(86vw, 620px); overflow: hidden; text-overflow: ellipsis; z-index: 40; }
@@ -127,7 +128,7 @@
   .settings-wrap { position: relative; }
   .settings-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 252px; padding: 12px 14px; display: none; flex-direction: column; gap: 11px; z-index: 45; box-shadow: 0 12px 32px rgba(0,0,0,0.48); }
   .settings-pop.open { display: flex; }
-  .settings-hdr { font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A857E; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .settings-hdr { font-family: 'Google Sans Code', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A857E; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.09); }
   .set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #E2DDD4; cursor: pointer; }
   .set-sub { font-size: 11.5px; color: #8A857E; display: block; margin-top: 2px; }
   .sw { appearance: none; -webkit-appearance: none; width: 30px; height: 17px; border-radius: 99px; background: rgba(255,255,255,0.16); position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.16s; }
@@ -144,7 +145,7 @@
   .about-pop a:hover { color: #FFF; border-bottom-color: #FFF; }
   .about-keys { margin-top: 2px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.09); display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9A958E; }
   .about-key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .kbd { font-family: 'GSM', monospace; font-size: 11px; color: #D8D2C8; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 1px 6px; }
+  .kbd { font-family: 'Google Sans Code', monospace; font-size: 11px; color: #D8D2C8; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 1px 6px; }
 
   /* Bottom-Right Map Controls (Apple/Google Maps style: [Compass + 2D/3D] & [+ / -]) */
   .map-nav-ctrl { position: absolute; bottom: 20px; right: 16px; z-index: 26; display: none; flex-direction: column; align-items: center; gap: 6px; }
@@ -153,7 +154,7 @@
   .map-nav-ctrl .icon-btn { width: 34px; height: 34px; border-radius: 4px; color: #D8D2C8; }
   .map-nav-ctrl .icon-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .map-nav-sep { width: 20px; height: 1px; background: rgba(255,255,255,0.10); margin: 1px 0; }
-  .tilt-btn { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 4px; font-family: 'GSM', monospace; font-size: 11px; letter-spacing: 0.02em; color: #D8D2C8; background: transparent; }
+  .tilt-btn { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 4px; font-family: 'Google Sans Code', monospace; font-size: 11px; letter-spacing: 0.02em; color: #D8D2C8; background: transparent; }
   .tilt-btn:hover { background: rgba(255,255,255,0.10); color: #FFF; }
   .tilt-btn.is-top { background: rgba(245, 242, 236, 0.14); color: #FFF; }
   #compassNeedle { transform-origin: 12px 12px; transition: opacity 0.16s; }
@@ -366,8 +367,8 @@ async function discoverPlaces() {
 }
 
 async function init() {
-  try { await document.fonts.load('500 36px GS'); } catch {}
-  try { await document.fonts.load('500 12px GSM'); } catch {}
+  try { await document.fonts.load('500 36px "Google Sans"'); } catch {}
+  try { await document.fonts.load('500 12px "Google Sans Code"'); } catch {}
   const { isLocalServer, placesList, defaultId, editMode, thumbMode, initialPlaceId } = await discoverPlaces();
 
   const viewportEl = document.getElementById('viewport');
@@ -464,7 +465,7 @@ async function init() {
       homeItem.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
       homeItem.style.marginBottom = '3px';
       homeItem.style.paddingBottom = '8px';
-      homeItem.innerHTML = `<span style="color:#9A958E;font-family:'GSM',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
+      homeItem.innerHTML = `<span style="color:#9A958E;font-family:'Google Sans Code',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;">All Locations</span>`;
       homeItem.onclick = () => {
         cityMenu.classList.remove('open');
         openHome(true);
@@ -696,13 +697,13 @@ async function init() {
     const tc = document.createElement('canvas');
     const tctx = tc.getContext('2d');
     const fSz = 34, padX = 42, padY = 26, tracking = 4.2;
-    tctx.font = `500 ${fSz}px GSM, monospace`;
+    tctx.font = `500 ${fSz}px "Google Sans Code", monospace`;
     let fullTextW = 0;
     for (let i = 0; i < label.length; i++) fullTextW += tctx.measureText(label[i]).width + (i < label.length - 1 ? tracking : 0);
     const cw = Math.max(360, Math.min(1024, Math.ceil(fullTextW + padX * 2)));
     const ch = Math.ceil(padY * 2 + fSz * 1.25);
     tc.width = cw; tc.height = ch;
-    tctx.font = `500 ${fSz}px GSM, monospace`;
+    tctx.font = `500 ${fSz}px "Google Sans Code", monospace`;
     tctx.textAlign = 'left'; tctx.textBaseline = 'middle';
     tctx.fillStyle = '#242220';
     let txX = (cw - fullTextW) * 0.5;

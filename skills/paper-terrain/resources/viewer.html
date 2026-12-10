@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <title>Paper Terrain — 3D Historical Map Documentary Renderer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&family=Google+Sans+Code:wght@500&display=swap" />
 <style>
-  @font-face { font-family: 'GoogleSansMed'; src: url('/fonts/GoogleSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
-  @font-face { font-family: 'GoogleSansMonoMed'; src: url('/fonts/GoogleSansMono-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #B8B5AF; display: flex; align-items: center; justify-content: center; font-family: 'GoogleSansMed', -apple-system, sans-serif; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #B8B5AF; display: flex; align-items: center; justify-content: center; font-family: 'Google Sans', -apple-system, sans-serif; }
   #outCanvas { display: block; max-width: 100vmin; max-height: 100vmin; }
 </style>
 </head>
@@ -41,8 +42,8 @@ const loadImage = url => new Promise(res => { const i = new Image(); i.crossOrig
 
 async function init() {
   await Promise.all([
-    document.fonts.load('500 54px GoogleSansMed'),
-    document.fonts.load('500 12px GoogleSansMonoMed'),
+    document.fonts.load('500 54px "Google Sans"'),
+    document.fonts.load('500 12px "Google Sans Code"'),
     document.fonts.ready,
   ]);
 
@@ -522,7 +523,7 @@ async function init() {
             lines = [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
           }
         }
-        holoCtx.font = `500 ${fSz}px GoogleSansMed, sans-serif`;
+        holoCtx.font = `500 ${fSz}px "Google Sans", sans-serif`;
         const maxW = Math.max(...lines.map(l => holoCtx.measureText(l).width));
         const cw = Math.min(1200, Math.ceil(maxW + padX * 2));
         const ch = Math.ceil(padY * 2 + lines.length * lineH);
@@ -537,7 +538,7 @@ async function init() {
         holoCtx.fillStyle = g; holoCtx.fillRect(0, 0, cw, ch);
         const totalChars = lines.reduce((a, l) => a + l.length, 0);
         let rem = Math.max(0, Math.round(totalChars * prog));
-        holoCtx.font = `500 ${fSz}px GoogleSansMed, sans-serif`; holoCtx.textAlign = 'left'; holoCtx.textBaseline = 'middle';
+        holoCtx.font = `500 ${fSz}px "Google Sans", sans-serif`; holoCtx.textAlign = 'left'; holoCtx.textBaseline = 'middle';
         holoCtx.fillStyle = '#FFFFFF';
         lines.forEach((ln, li) => {
           if (rem <= 0) return;
@@ -599,7 +600,7 @@ async function init() {
       octx.beginPath(); octx.moveTo(x0, yRail); octx.lineTo(curX, yRail); octx.stroke();
 
       const ticks = story.railTicks || story.timelineYears || [minY, maxY];
-      octx.font = '500 11.5px GoogleSansMonoMed'; octx.textAlign = 'center'; octx.textBaseline = 'top';
+      octx.font = '500 11.5px "Google Sans Code"'; octx.textAlign = 'center'; octx.textBaseline = 'top';
       for (const yr of ticks) {
         const tx = xFor(yr);
         octx.strokeStyle = `rgba(255,255,255,${(0.48*railA).toFixed(3)})`; octx.lineWidth = 1.0;
@@ -611,7 +612,7 @@ async function init() {
       octx.fillStyle = `rgba(224,104,68,${(0.98*railA).toFixed(3)})`; octx.beginPath(); octx.arc(curX, yRail, 4.5, 0, Math.PI*2); octx.fill();
       octx.fillStyle = `rgba(255,255,255,${(0.94*railA).toFixed(3)})`; octx.beginPath(); octx.arc(curX, yRail, 1.8, 0, Math.PI*2); octx.fill();
 
-      octx.font = '500 13.5px GoogleSansMonoMed';
+      octx.font = '500 13.5px "Google Sans Code"';
       const bw = Math.round(octx.measureText(yrStr).width + 16), bh = 24;
       const bx = Math.round(Math.max(x0 - 8, Math.min(x1 - bw + 8, curX - bw * 0.5))), by = Math.round(yRail - 34);
       octx.fillStyle = `rgba(218,98,62,${(0.96*railA).toFixed(3)})`; octx.fillRect(bx, by, bw, bh);

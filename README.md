@@ -65,4 +65,5 @@ node skills/paper-terrain/scripts/batch_export.mjs \
 ## Data & License
 
 - **Maps & Elevation**: Public-domain data provided by the [U.S. Geological Survey (USGS)](https://www.usgs.gov/) — [Historical Topographic Map Collection (HTMC)](https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past), *US Topo*, and [3D Elevation Program (3DEP)](https://www.usgs.gov/3d-elevation-program) Bare-Earth LiDAR. Map services and data are in the public domain (`17 U.S.C. § 105`); credit U.S. Geological Survey.
+- **Libraries & Fonts**: [Three.js](https://threejs.org/) (MIT), [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) (MIT), [Google Sans](https://fonts.google.com/specimen/Google+Sans) & [Google Sans Code](https://fonts.google.com/specimen/Google+Sans+Code) (SIL OFL via Google Fonts).
 - **License**: [MIT](./LICENSE) — made by [@alexanderchen](https://x.com/alexanderchen) using Gemini.
