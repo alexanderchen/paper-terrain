@@ -155,6 +155,15 @@
       "hasPreview": true
     },
     {
+      "id": "inwood-nyc",
+      "title": "Inwood, Manhattan",
+      "halfKm": 2.5,
+      "lat": 40.867,
+      "lon": -73.926,
+      "maxElev": 1.026,
+      "hasPreview": true
+    },
+    {
       "id": "issaquah-wa",
       "title": "Issaquah, WA",
       "halfKm": 5,
